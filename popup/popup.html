@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nyan-X</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="ears">
+    <div class="ear left"><div class="inner"></div></div>
+    <div class="ear right"><div class="inner"></div></div>
+  </div>
+
+  <header class="header">
+    <div class="cat-face" id="catFace">😺</div>
+    <div class="titles">
+      <h1>Nyan-X</h1>
+      <p id="statusText">ネコ語モード稼働中だにゃん</p>
+    </div>
+    <label class="switch main-switch" title="猫撤退モード">
+      <input type="checkbox" id="enabledToggle" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">🐾 累計ネコ語化</div>
+      <div class="stat-value"><span id="totalCount">0</span><span class="unit">投稿</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">☀️ 今日</div>
+      <div class="stat-value"><span id="todayCount">0</span><span class="unit">投稿</span></div>
+    </div>
+  </section>
+
+  <section class="options">
+    <div class="option">
+      <div class="option-text">
+        <span class="option-name">🎲 語尾ゆらぎ</span>
+        <span class="option-desc">「にゃ〜」「にゃっ」などをランダムに</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="variationToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="option">
+      <div class="option-text">
+        <span class="option-name">🔥 にゃんこMAX</span>
+        <span class="option-desc">文中の「な」も「にゃ」に変換</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="maxModeToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="option">
+      <div class="option-text">
+        <span class="option-name">🇺🇸 英語にも meow</span>
+        <span class="option-desc">英語の投稿には " meow" を追加</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="meowEnglishToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="option">
+      <div class="option-text">
+        <span class="option-name">👀 ホバーで原文表示</span>
+        <span class="option-desc">投稿にカーソルを乗せると原文を表示</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="showOriginalToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <button id="resetButton" class="reset">カウントをリセット</button>
+    <div class="paw-trail">🐾 🐾 🐾</div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
