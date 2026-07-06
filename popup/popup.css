@@ -1,0 +1,206 @@
+/* Nyan-X ポップアップ — モダン & 猫デザイン */
+
+:root {
+  --bg: #fff7f2;
+  --card: #ffffff;
+  --ink: #3a2b28;
+  --muted: #9a8580;
+  --accent: #f28cb1;
+  --accent-deep: #e26a97;
+  --cream: #ffe9dd;
+  --shadow: 0 4px 16px rgba(58, 43, 40, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  background: linear-gradient(160deg, var(--bg) 0%, var(--cream) 100%);
+  color: var(--ink);
+  padding: 0 16px 14px;
+  overflow: hidden;
+}
+
+/* ねこみみ */
+.ears {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 34px;
+}
+.ear {
+  width: 0;
+  height: 0;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 30px solid var(--accent);
+  position: relative;
+  filter: drop-shadow(0 2px 3px rgba(58, 43, 40, 0.15));
+}
+.ear .inner {
+  position: absolute;
+  top: 12px;
+  left: -11px;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 15px solid var(--cream);
+}
+.ear.left { transform: rotate(-8deg); }
+.ear.right { transform: rotate(8deg); }
+
+/* ヘッダー */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  color: #fff;
+}
+.cat-face {
+  font-size: 32px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.titles { flex: 1; min-width: 0; }
+.titles h1 {
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.titles p {
+  font-size: 11px;
+  opacity: 0.92;
+  margin-top: 2px;
+}
+
+/* 統計カード */
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.stat-card {
+  flex: 1;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  margin-top: 2px;
+}
+.stat-value .unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 3px;
+}
+
+/* オプション */
+.options {
+  background: var(--card);
+  border-radius: 14px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+  padding: 4px 12px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #f0e2da;
+}
+.option:last-child { border-bottom: none; }
+.option-text { display: flex; flex-direction: column; min-width: 0; }
+.option-name { font-size: 13px; font-weight: 600; }
+.option-desc { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+
+/* トグルスイッチ（しっぽ風） */
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.switch input { display: none; }
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #e5d5cd;
+  border-radius: 24px;
+  transition: background 0.25s;
+  cursor: pointer;
+}
+.slider::before {
+  content: "🐈";
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+
+.main-switch .slider { background: rgba(255, 255, 255, 0.35); }
+.main-switch input:checked + .slider { background: rgba(255, 255, 255, 0.55); }
+
+/* 撤退モード時の見た目 */
+body.retreated .header { background: #b9aca7; }
+body.retreated .stat-value { color: #b9aca7; }
+body.retreated .ear { border-bottom-color: #b9aca7; }
+
+/* フッター */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.reset {
+  border: 1px solid #ecd9cf;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.reset:hover {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+}
+.paw-trail {
+  font-size: 11px;
+  letter-spacing: 4px;
+  opacity: 0.55;
+}
