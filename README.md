@@ -8,6 +8,11 @@ X（Twitter）のタイムライン上のすべての投稿（おすすめ・フ
 
 ## インストール
 
+### Chromeウェブストアからインストール
+https://chromewebstore.google.com/detail/mbhfmkkipaeckengaekedanfpbekjkkj?utm_source=item-share-cp
+
+### 手動でインストール
+
 1. このリポジトリをクローンまたはダウンロードする
 2. Chrome で `chrome://extensions` を開く
 3. 右上の「デベロッパーモード」をオンにする
